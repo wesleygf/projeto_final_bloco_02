@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { Categoria } from './categoria/entities/categoria.entity';
+import { CategoriaModule } from './categoria/categoria.module';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -11,10 +13,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     username: "root",
     password: "12345678",
     database: "db_farmacia",
-    entities: [],
+    entities: [Categoria],
     synchronize: true,
-  })],
-  controllers: [AppController],
-  providers: [AppService],
+  }),CategoriaModule],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
