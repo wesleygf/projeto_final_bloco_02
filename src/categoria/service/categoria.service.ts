@@ -16,12 +16,13 @@ export class CategoriaService {
   ) {}
 
   async findAll(): Promise<Categoria[]> {
-    return this.categoriaRepository.find();
+    return this.categoriaRepository.find({ relations: { produto: true } });
   }
 
   async findById(id: number): Promise<Categoria> {
     const categoria = await this.categoriaRepository.findOne({
       where: { id },
+      relations: { produto: true },
     });
 
     if (!categoria) {
@@ -36,28 +37,28 @@ export class CategoriaService {
       where: {
         nome: ILike(`%${nome}%`),
       },
+      relations: { produto: true },
     });
   }
 
-  async create(categoria: Categoria): Promise<Categoria>{
+  async create(categoria: Categoria): Promise<Categoria> {
     return this.categoriaRepository.save(categoria);
   }
 
-  async update(categoria: Categoria): Promise<Categoria>{
-
+  async update(categoria: Categoria): Promise<Categoria> {
     const buscaCategoria: Categoria = await this.findById(categoria.id);
 
-    if(!buscaCategoria){
-        throw new HttpException('Categoria nao encontrada', HttpStatus.NOT_FOUND);
+    if (!buscaCategoria) {
+      throw new HttpException('Categoria nao encontrada', HttpStatus.NOT_FOUND);
     }
 
     return await this.categoriaRepository.save(categoria);
   }
 
-  async delete(id: number): Promise<DeleteResult>{
+  async delete(id: number): Promise<DeleteResult> {
     const buscaCategoria: Categoria = await this.findById(id);
 
-    if(!buscaCategoria){
+    if (!buscaCategoria) {
       throw new HttpException('Categoria nao encontrado', HttpStatus.NOT_FOUND);
     }
 

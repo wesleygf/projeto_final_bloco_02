@@ -8,6 +8,6 @@ import { CategoriaService } from "./service/categoria.service";
     imports: [TypeOrmModule.forFeature([Categoria])],
     controllers: [CategoriaController],
     providers: [CategoriaService],
-    exports: [TypeOrmModule]
+    exports: [CategoriaService]
 })
 export class CategoriaModule{}
