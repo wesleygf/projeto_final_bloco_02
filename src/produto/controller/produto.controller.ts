@@ -9,11 +9,13 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { Produto } from '../entities/produto.entity';
 import { ProdutoService } from '../service/produto.service';
 import { DeleteResult } from 'typeorm';
-
+import { JwtAuthGuard } from '../../auth/guard/jwt-auth.guard';
+@UseGuards(JwtAuthGuard)
 @Controller('/produtos')
 export class ProdutoController {
   constructor(private readonly produtoService: ProdutoService) {}
